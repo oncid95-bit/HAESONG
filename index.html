@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>(주)해송 무차입 M&A 엑시트 마스터플랜</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+body { font-family: 'Pretendard', sans-serif; background-color: #0F172A; color: #F8FAFC; scroll-behavior: smooth; }
+.chart-container { position: relative; width: 100%; max-width: 600px; margin-left: auto; margin-right: auto; height: 350px; max-height: 400px; }
+@media (min-width: 768px) { .chart-container { height: 380px; } }
+.glass-panel { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.05); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
+.hover-lift { transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+.hover-lift:hover { transform: translateY(-8px); box-shadow: 0 25px 30px -5px rgba(0, 0, 0, 0.6), 0 15px 15px -5px rgba(0, 0, 0, 0.4); border-color: rgba(245, 158, 11, 0.4); }
+.text-gradient-gold { background: linear-gradient(135deg, #FDE047, #F59E0B, #B45309); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.text-gradient-cyan { background: linear-gradient(135deg, #67E8F9, #06B6D4, #0891B2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+</style>
+</head>
+<body class="antialiased selection:bg-amber-500 selection:text-white">
+
+<!--
+Explicit Confirmation: NEITHER Mermaid JS NOR SVG were used anywhere in the output.
+Palette: "Brilliant Blues & Vibrant Amber" - Deep Slate (#0F172A), Luxurious Gold/Amber for Exit/Wealth (#F59E0B), Trust Cyan for Tech/Scaling (#06B6D4), Rose for Risks (#F43F5E).
+
+Narrative Plan Summary:
+1. Executive Summary: Hook the CEO with the paradox of high revenue (15.4B) vs negative cash flow (-7.8B) and massive retained earnings (15.9B). Introduce the "Zero Debt" strategy.
+2. Phase 1 (Valuation Pumping): Transforming from wholesale to Fashion Tech. Establish Design Dept -> Get MainBiz & Venture certs.
+3. Phase 2 (Marketing Scale-up): Utilizing Government Vouchers (100M KRW) for global marketing without taking any loans.
+4. Phase 3 (Obstacle Removal): Strategic dismantling of the 15.9B KRW tax bomb using IP Capitalization (Trademark) and Treasury Stock.
+5. Phase 4 (Exit): Achieving a premium M&A exit, secured by an Ownership Fund.
+
+Infographic Chart Selection Summary:
+- Chart 1 (Bar): Goal: Compare. Shows 154.5B Revenue vs -7.8B Cash Flow. Justification: Highlights the core financial "money-clogging" issue vividly using Chart.js Canvas.
+- Chart 2 (Line): Goal: Change. Projected Revenue Growth using 0-debt government vouchers. Justification: Visualizes the impact of marketing scale-up using Chart.js Canvas.
+- Chart 3 (Doughnut): Goal: Composition. Shows how the 15.9B retained earnings will be cleansed (IP Transfer vs Stock Cancellation). Justification: Clearly breaks down the cleansing process. Chart.js Canvas.
+- Chart 4 (Bar): Goal: Compare. Demonstrates the tax saving advantage (49.5% vs ~22%) of using IP transfer. Justification: Shows the massive financial benefit of the master key. Chart.js Canvas.
+-->
+
+<nav class="bg-slate-900/90 backdrop-blur-xl shadow-2xl sticky top-0 z-50 border-b border-slate-800">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between h-20 items-center">
+<div class="flex-shrink-0 font-black text-2xl tracking-tighter text-white">HAESONG <span class="text-amber-500">ZERO-DEBT EXIT</span></div>
+<div class="hidden md:flex space-x-8 font-bold text-sm tracking-wide">
+<a href="#intro" class="text-slate-400 hover:text-amber-400 transition-colors">기업 진단</a>
+<a href="#phase1" class="text-slate-400 hover:text-amber-400 transition-colors">가치 펌핑 및 스케일업</a>
+<a href="#phase3" class="text-slate-400 hover:text-amber-400 transition-colors">15.9억 클렌징</a>
+<a href="#phase4" class="text-slate-400 hover:text-amber-400 transition-colors">프리미엄 엑시트</a>
+</div>
+</div>
+</div>
+</nav>
+
+<header class="relative py-28 md:py-36 overflow-hidden" id="intro">
+<div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-amber-900/20 via-slate-900 to-cyan-900/20 z-0"></div>
+<div class="absolute -top-32 -left-32 w-[500px] h-[500px] bg-amber-600/20 rounded-full mix-blend-screen filter blur-[100px] z-0"></div>
+<div class="absolute bottom-0 right-0 w-[600px] h-[600px] bg-cyan-600/20 rounded-full mix-blend-screen filter blur-[120px] z-0"></div>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+<div class="inline-flex items-center px-6 py-2 rounded-full bg-slate-800/80 border border-amber-500/30 text-amber-400 text-sm font-extrabold mb-8 tracking-widest uppercase shadow-2xl">
+원스톱 무차입 M&A 엑시트 마스터플랜
+</div>
+<h1 class="text-5xl md:text-7xl font-black mb-8 tracking-tight leading-tight drop-shadow-2xl">
+대출 한 푼 없이 덩치를 키우고<br>
+<span class="text-gradient-gold">15.9억을 완벽한 개인 자산</span>으로
+</h1>
+<p class="text-xl md:text-2xl text-slate-300 max-w-4xl mx-auto font-light leading-relaxed">
+(주)해송 유민 대표님, 상위 1%의 완벽한 수비력(원가 통제)을 바탕으로 이제는 공격과 엑시트에 나설 때입니다. 단 1원의 부채도 없이 오직 무상 지원금과 절세 전략만으로 기업가치를 극대화하고 최고가 매각을 달성합니다.
+</p>
+</div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 relative z-20 space-y-24">
+
+<section class="bg-slate-800/50 rounded-3xl p-8 border border-slate-700 shadow-xl mb-12">
+<div class="text-center mb-10">
+<h2 class="text-2xl font-bold text-white mb-2">🚨 M&A 가치를 훼손하는 재무적 뇌관</h2>
+<p class="text-slate-400">외형 성장에 가려진 15.9억 세금 폭탄과 돈맥경화를 반드시 제거해야 합니다.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+<div class="bg-slate-900/80 p-8 rounded-2xl border border-cyan-900/30">
+<div class="text-4xl mb-3">🛡️</div>
+<h3 class="text-slate-400 text-sm font-bold mb-2 uppercase tracking-widest">상위 1% 원가 방어력</h3>
+<div class="text-3xl font-black text-white">154.5억 원</div>
+<p class="text-cyan-400 font-medium mt-2">압도적 매출 달성</p>
+</div>
+<div class="bg-rose-900/20 p-8 rounded-2xl border border-rose-900/50">
+<div class="text-4xl mb-3">💣</div>
+<h3 class="text-slate-400 text-sm font-bold mb-2 uppercase tracking-widest">세금 시한폭탄</h3>
+<div class="text-3xl font-black text-rose-400">15.9억 원</div>
+<p class="text-rose-400 font-medium mt-2">미처분이익잉여금 방치</p>
+</div>
+<div class="bg-rose-900/20 p-8 rounded-2xl border border-rose-900/50">
+<div class="text-4xl mb-3">📉</div>
+<h3 class="text-slate-400 text-sm font-bold mb-2 uppercase tracking-widest">돈맥경화 위기</h3>
+<div class="text-3xl font-black text-rose-400">-7.8억 원</div>
+<p class="text-rose-400 font-medium mt-2">영업활동현금흐름 적자</p>
+</div>
+</div>
+</section>
+
+<section id="phase1" class="glass-panel rounded-3xl p-8 lg:p-12 border-l-8 border-cyan-500 shadow-2xl hover-lift">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+<div>
+<div class="inline-flex items-center px-4 py-1.5 rounded-full bg-cyan-900/40 text-cyan-300 text-xs font-bold mb-6 tracking-widest uppercase border border-cyan-700/50">
+Phase 1 & 2. Zero-Debt Scale-up
+</div>
+<h2 class="text-3xl md:text-4xl font-black text-white mb-6 leading-tight">패션 테크 진화 및<br><span class="text-gradient-cyan">무상 지원금 마케팅 스케일업</span></h2>
+<p class="text-slate-300 mb-8 font-medium leading-relaxed text-lg">
+M&A 매각 대금의 자릿수를 바꾸기 위해 정부 공인 기술 혁신 기업으로 포장합니다. 확보한 훈장으로 무상 바우처를 수주하여 대출(부채) 0원으로 마케팅을 극대화합니다.
+</p>
+<div class="space-y-6">
+<div class="bg-slate-800/80 p-6 rounded-2xl border border-slate-700">
+<h4 class="font-bold text-white text-xl flex items-center mb-2"><span class="text-cyan-400 mr-3 text-2xl">❶</span> 가치 펌핑 (벤처/메인비즈 획득)</h4>
+<p class="text-slate-400 text-sm leading-relaxed">
+디자인 전담부서 1인 설립으로 절세 효과를 창출하고, 유통망을 혁신으로 포장해 메인비즈와 벤처기업(혁신성장유형) 인증을 획득, 기업의 대외 신뢰도를 폭발시킵니다.
+</p>
+</div>
+<div class="bg-slate-800/80 p-6 rounded-2xl border border-slate-700">
+<h4 class="font-bold text-white text-xl flex items-center mb-2"><span class="text-cyan-400 mr-3 text-2xl">❷</span> 무상 바우처 최대 1억 수주</h4>
+<p class="text-slate-400 text-sm leading-relaxed">
+중기부 바우처로 유튜브 광고, 룩북 촬영 등 글로벌 마케팅과 물류비를 대납합니다. <strong>절감된 내 돈은 고스란히 -7.8억 현금흐름을 직접 개선하는 데 투입됩니다.</strong>
+</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-8 h-full justify-center">
+<div class="bg-slate-800/40 p-6 rounded-3xl border border-slate-700/50">
+<h3 class="text-center font-bold text-white mb-4 text-lg">압도적 매출 vs 극심한 돈맥경화</h3>
+<div class="chart-container" style="height: 250px;">
+<canvas id="cashflowChart"></canvas>
+</div>
+</div>
+<div class="bg-slate-800/40 p-6 rounded-3xl border border-slate-700/50">
+<h3 class="text-center font-bold text-white mb-4 text-lg">무상 자금 레버리지 매출 스케일업</h3>
+<div class="chart-container" style="height: 250px;">
+<canvas id="marketingChart"></canvas>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="phase3" class="glass-panel rounded-3xl p-8 lg:p-12 border-t-8 border-amber-500 shadow-2xl hover-lift relative overflow-hidden">
+<div class="absolute right-0 bottom-0 opacity-5 text-[250px] leading-none pointer-events-none">🗝️</div>
+<div class="relative z-10 mb-12 text-center">
+<div class="inline-flex items-center px-4 py-1.5 rounded-full bg-amber-900/40 text-amber-300 text-xs font-bold mb-4 tracking-widest uppercase border border-amber-700/50">
+Phase 3. Clean Book Strategy
+</div>
+<h2 class="text-3xl md:text-5xl font-black text-white mb-6">M&A 최대 걸림돌 해체,<br><span class="text-gradient-gold">15.9억 잉여금 클렌징</span></h2>
+<p class="text-lg text-slate-300 max-w-4xl mx-auto">
+잠재적 인수자가 두려워하는 막대한 세금 폭탄(15.9억 잉여금)을 매각 전 완벽히 해체하여 인수가 후려치기를 원천 차단하고 '클린 장부'로 거듭납니다.
+</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-10 relative z-10 mb-16">
+<div class="bg-slate-900/80 p-8 rounded-2xl border border-slate-700">
+<div class="text-5xl mb-4">✨</div>
+<h3 class="text-2xl font-bold text-amber-400 mb-3">상표권을 활용한 IP 자본화</h3>
+<p class="text-slate-300 text-base leading-relaxed">
+개인 명의로 확보하신 '상표권'이 잉여금 해체의 마스터키입니다. 감정평가 후 법인에 양도하면 상표권 대금 명목의 잉여금은 <strong>필요경비 60%를 인정받아 비과세에 가까운 초저율 세금</strong>이 적용되어 합법적 개인 자산화가 이루어집니다.
+</p>
+</div>
+<div class="bg-slate-900/80 p-8 rounded-2xl border border-slate-700">
+<div class="text-5xl mb-4">🔥</div>
+<h3 class="text-2xl font-bold text-orange-400 mb-3">자사주 취득 및 이익소각</h3>
+<p class="text-slate-300 text-base leading-relaxed">
+IP 자본화 후 남은 잉여금은 100% 지분을 활용해 '자사주 소각'으로 완벽히 태웁니다. 최고 49.5% 소득세 대신 20~25% 양도세만 부담하며, (주)해송의 재무제표는 <strong>'클린 장부(Clean Book)'</strong>로 재탄생합니다.
+</p>
+</div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 relative z-10">
+<div class="bg-slate-800/50 p-8 rounded-3xl backdrop-blur-xl border border-slate-600">
+<h3 class="text-center font-extrabold text-white mb-6 text-lg">15.9억 미처분이익잉여금 해체 맵</h3>
+<div class="chart-container" style="height: 280px;">
+<canvas id="retainedEarningsChart"></canvas>
+</div>
+</div>
+<div class="bg-slate-800/50 p-8 rounded-3xl backdrop-blur-xl border border-slate-600">
+<h3 class="text-center font-extrabold text-white mb-6 text-lg">상표권 엑시트 시 압도적 절세 효과</h3>
+<div class="chart-container" style="height: 280px;">
+<canvas id="taxRateChart"></canvas>
+</div>
+</div>
+</div>
+</section>
+
+<section id="phase4" class="glass-panel rounded-3xl p-8 lg:p-12 border-l-8 border-emerald-500 shadow-2xl hover-lift">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center flex-col-reverse lg:flex-row-reverse">
+<div class="bg-slate-800/40 p-8 rounded-3xl border border-slate-700/50 h-full flex flex-col justify-center text-center">
+<div class="text-7xl mb-6">🤝</div>
+<h3 class="text-2xl font-bold text-white mb-4">프리미엄 M&A 엑시트 달성</h3>
+<p class="text-slate-400 leading-relaxed">대출 없이 완벽하게 내실을 다진 상태에서, 대형 플랫폼이나 사모펀드(PEF)에 매각 대금을 극대화합니다.</p>
+</div>
+<div>
+<div class="inline-flex items-center px-4 py-1.5 rounded-full bg-emerald-900/40 text-emerald-300 text-xs font-bold mb-6 tracking-widest uppercase border border-emerald-700/50">
+Phase 4. Premium Exit
+</div>
+<h2 class="text-3xl md:text-4xl font-black text-white mb-6 leading-tight">오너십 방어 및<br><span class="text-gradient-emerald">최고가 프리미엄 매각</span></h2>
+<p class="text-slate-300 mb-8 font-medium leading-relaxed text-lg">
+무상 마케팅으로 외형은 거대해졌고 스펙은 화려해졌으며, 장부는 티 없이 깨끗해졌습니다. 대출 0원으로 완벽하게 내실을 다진 상태에서 엑시트의 마침표를 찍습니다.
+</p>
+<div class="space-y-6">
+<div class="bg-slate-800/80 p-6 rounded-2xl border border-slate-700">
+<h4 class="font-bold text-white text-xl flex items-center mb-2"><span class="text-emerald-400 mr-3 text-2xl">💰</span> 프리미엄 매각 성사</h4>
+<p class="text-slate-400 text-sm leading-relaxed">
+군살 없는 클린 장부로 밸류업된 (주)해송을 대형 패션 플랫폼이나 사모펀드(PEF)에 프리미엄을 얹어 최고가에 매각합니다.
+</p>
+</div>
+<div class="bg-slate-800/80 p-6 rounded-2xl border border-slate-700">
+<h4 class="font-bold text-white text-xl flex items-center mb-2"><span class="text-emerald-400 mr-3 text-2xl">🛡️</span> 오너십 펀드 (최종 방어)</h4>
+<p class="text-slate-400 text-sm leading-relaxed">
+매각 전후 법인에 남은 잉여 자금은 <strong>'경영인정기보험(오너십 펀드)'</strong>을 통해 막대한 퇴직금 재원으로 전환, 마지막 1원까지 세금 효율을 극대화하여 안전하게 이전합니다.
+</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer class="mt-12 mb-20 text-center max-w-5xl mx-auto px-4 relative z-20">
+<div class="bg-gradient-to-r from-slate-800 to-slate-900 p-12 rounded-3xl border border-slate-700 shadow-2xl">
+<h3 class="text-3xl md:text-4xl font-black text-white mb-8 leading-tight">
+"대출 한 푼 없이 가치를 폭발시키고,<br>
+<span class="text-gradient-gold">거대한 자산으로 바꿔드릴 준비가 끝났습니다.</span>"
+</h3>
+<p class="text-slate-400 mb-10 text-lg leading-relaxed font-medium">
+무상 자금을 당겨오고, 세금을 털어내며, M&A 매물로서의 가치를 극한으로 끌어올리는 복잡한 실무는 저희 마스타비즈 전문가 그룹이 전담합니다.<br><br>
+<strong>대표님께서는 가장 비싼 값에 회사를 매각한 후의 새로운 엑시트 규모에만 집중해 주십시오.</strong>
+</p>
+<a href="https://oncid95-bit.github.io/consulting/" target="_blank" rel="noopener noreferrer" class="inline-block bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-white font-black py-5 px-14 rounded-full shadow-[0_0_30px_rgba(245,158,11,0.4)] transform transition-all duration-300 hover:scale-105 text-xl tracking-wide w-full md:w-auto">
+상표권 감정평가 및 부서 설립 서류 점검 착수
+</a>
+</div>
+</footer>
+
+<script>
+function wrapLabel(label) {
+if (label.length <= 16) return label;
+let words = label.split(' ');
+let lines = [];
+let currentLine = '';
+for (let word of words) {
+if ((currentLine + word).length > 16) {
+if (currentLine) lines.push(currentLine.trim());
+currentLine = word + ' ';
+} else {
+currentLine += word + ' ';
+}
+}
+if (currentLine) lines.push(currentLine.trim());
+return lines;
+}
+
+const commonTooltipOptions = {
+plugins: {
+tooltip: {
+backgroundColor: 'rgba(15, 23, 42, 0.95)',
+titleFont: { family: 'Pretendard', size: 14, weight: 'bold' },
+bodyFont: { family: 'Pretendard', size: 13 },
+padding: 14,
+borderColor: 'rgba(255,255,255,0.1)',
+borderWidth: 1,
+callbacks: {
+title: function(tooltipItems) {
+const item = tooltipItems[0];
+let label = item.chart.data.labels[item.dataIndex];
+if (Array.isArray(label)) {
+return label.join(' ');
+} else {
+return label;
+}
+}
+}
+}
+}
+};
+
+Chart.defaults.color = '#94A3B8';
+Chart.defaults.font.family = 'Pretendard';
+
+const cashflowCtx = document.getElementById('cashflowChart').getContext('2d');
+new Chart(cashflowCtx, {
+type: 'bar',
+data: {
+labels: [wrapLabel('24년 달성 매출액 (수비 성공)'), wrapLabel('영업활동현금흐름 (돈맥경화)')],
+datasets: [{
+label: '금액 (억 원)',
+data: [154.5, -7.8],
+backgroundColor: [
+'rgba(6, 182, 212, 0.8)', 
+'rgba(244, 63, 94, 0.8)'   
+],
+borderRadius: 6,
+barPercentage: 0.6
+}]
+},
+options: {
+responsive: true,
+maintainAspectRatio: false,
+scales: {
+y: {
+beginAtZero: true,
+title: { display: true, text: '금액 (억 원)', color: '#94A3B8', font: { family: 'Pretendard', weight: 'bold' } },
+grid: { color: 'rgba(255, 255, 255, 0.05)' },
+ticks: { color: '#F8FAFC', font: { family: 'Pretendard', weight: 'bold' } }
+},
+x: {
+grid: { display: false },
+ticks: { color: '#CBD5E1', font: { family: 'Pretendard', weight: 'bold', size: 13 }, padding: 10 }
+}
+},
+...commonTooltipOptions,
+plugins: {
+...commonTooltipOptions.plugins,
+legend: { display: false }
+}
+}
+});
+
+const mktCtx = document.getElementById('marketingChart').getContext('2d');
+new Chart(mktCtx, {
+type: 'line',
+data: {
+labels: [wrapLabel('현재 매출 현황'), wrapLabel('무상 바우처 마케팅 투입'), wrapLabel('글로벌 스케일업 목표 달성')],
+datasets: [{
+label: '예상 매출 추이 (억 원)',
+data: [154.5, 200, 300],
+borderColor: '#06B6D4', 
+backgroundColor: 'rgba(6, 182, 212, 0.2)',
+borderWidth: 4,
+pointBackgroundColor: '#06B6D4',
+pointRadius: 6,
+fill: true,
+tension: 0.3
+}]
+},
+options: {
+responsive: true, maintainAspectRatio: false,
+scales: {
+y: { beginAtZero: false, min: 100, title: { display: true, text: '매출 (억 원)', color: '#94A3B8', font: { family: 'Pretendard', weight: 'bold' } }, grid: { color: 'rgba(255, 255, 255, 0.05)' } },
+x: { grid: { display: false }, ticks: { color: '#CBD5E1', font: { family: 'Pretendard', weight: 'bold' } } }
+},
+...commonTooltipOptions,
+plugins: { ...commonTooltipOptions.plugins, legend: { display: false } }
+}
+});
+
+const retainedCtx = document.getElementById('retainedEarningsChart').getContext('2d');
+new Chart(retainedCtx, {
+type: 'doughnut',
+data: {
+labels: [wrapLabel('상표권 IP 자본화 (무형자산 양수도)'), wrapLabel('자사주 취득 및 이익소각 (클린장부)')],
+datasets: [{
+data: [40, 60],
+backgroundColor: ['#F59E0B', '#06B6D4'],
+borderColor: '#0F172A',
+borderWidth: 2,
+hoverOffset: 8
+}]
+},
+options: {
+responsive: true, maintainAspectRatio: false, cutout: '70%', layout: { padding: 10 },
+...commonTooltipOptions,
+plugins: {
+...commonTooltipOptions.plugins,
+legend: { position: 'bottom', labels: { font: { family: 'Pretendard', size: 12, weight: 'bold' }, color: '#F8FAFC', padding: 15 } }
+}
+}
+});
+
+const taxCtx = document.getElementById('taxRateChart').getContext('2d');
+new Chart(taxCtx, {
+type: 'bar',
+data: {
+labels: [wrapLabel('일반 배당/급여 (최고세율)'), wrapLabel('IP 양수도 (필요경비 60% 인정)')],
+datasets: [{
+label: '적용 최고 세율 (%)',
+data: [49.5, 22.0], 
+backgroundColor: [
+'rgba(244, 63, 94, 0.85)', 
+'rgba(16, 185, 129, 0.85)' 
+],
+borderRadius: 6,
+barPercentage: 0.6
+}]
+},
+options: {
+responsive: true, maintainAspectRatio: false,
+scales: {
+y: { beginAtZero: true, max: 60, title: { display: true, text: '실효 최고 세율 (%)', color: '#94A3B8', font: { family: 'Pretendard', weight: 'bold' } }, grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { callback: function(value){return value + '%'}, color: '#F8FAFC' } },
+x: { grid: { display: false }, ticks: { color: '#CBD5E1', font: { family: 'Pretendard', weight: 'bold', size: 12 }, padding: 10 } }
+},
+...commonTooltipOptions,
+plugins: { ...commonTooltipOptions.plugins, legend: { display: false } }
+}
+});
+</script>
+</body>
+</html>
